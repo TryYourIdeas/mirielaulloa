@@ -1,6 +1,26 @@
 <template>
   <section id="contact" class="mx-auto max-w-2xl px-4 py-20">
     <h2 class="mb-6 text-2xl font-bold text-gray-900">Contact</h2>
+    <div class="mb-6 flex gap-4">
+      <a
+        href="https://www.linkedin.com/in/miriela-ulloa-82322935/"
+        target="_blank"
+        rel="noopener"
+        aria-label="LinkedIn"
+        class="text-gray-500 hover:text-blue-600"
+      >
+        <Icon name="mdi:linkedin" size="28" />
+      </a>
+      <a
+        href="https://www.upwork.com/freelancers/~0149f18737d053fffa/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Upwork"
+        class="text-gray-500 hover:text-green-600"
+      >
+        <Icon name="simple-icons:upwork" size="28" />
+      </a>
+    </div>
     <form class="flex flex-col gap-4" @submit.prevent="submit">
       <div class="flex flex-col gap-1">
         <label for="contact-name" class="text-sm font-medium text-gray-700">Name</label>

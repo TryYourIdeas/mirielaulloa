@@ -3,7 +3,7 @@
     <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <a href="#top" class="flex items-center gap-3">
         <img
-          src="https://placehold.co/40x40"
+          src="/images/miriela.jpg"
           alt="Miriela Ulloa profile photo"
           class="h-10 w-10 rounded-full object-cover"
         >

@@ -33,11 +33,14 @@ interface GisImage {
   caption: string
 }
 
-const images: GisImage[] = Array.from({ length: 6 }, (_, i) => ({
-  src: `https://placehold.co/800x400?text=GIS+Map+${i + 1}`,
-  alt: `Placeholder GIS map ${i + 1}`,
-  caption: `Placeholder caption for map ${i + 1}`,
-}))
+const images: GisImage[] = [
+  { src: '/images/brasilre.png', alt: 'Regional geological map of Brazil', caption: 'Brazil regional geology' },
+  { src: '/images/globallithium.png', alt: 'Global lithium potential map', caption: 'Global lithium potential' },
+  { src: '/images/golddistrictsbrazil.png', alt: 'Gold districts of Brazil map', caption: 'Brazil gold districts' },
+  { src: '/images/graphite.png', alt: 'Graphite deposits map', caption: 'Graphite deposits' },
+  { src: '/images/lithiumpotential.png', alt: 'Lithium potential map', caption: 'Lithium potential mapping' },
+  { src: '/images/matogrosso.png', alt: 'Mato Grosso mineral map', caption: 'Mato Grosso mineral mapping' },
+]
 
 const activeIndex = ref(0)
 </script>
