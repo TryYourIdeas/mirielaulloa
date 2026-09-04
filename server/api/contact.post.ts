@@ -14,13 +14,15 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 500, statusMessage: 'Contact endpoint is not configured' })
   }
 
+  const { name, email, message } = body as { name: string, email: string, message: string }
+
   try {
     await $fetch(config.contactApiEndpoint, {
       method: 'POST',
       headers: config.contactApiKey
         ? { Authorization: `Bearer ${config.contactApiKey}` }
         : undefined,
-      body,
+      body: { name, email, message, company: 'mirielaulloa.com contact form' },
     })
   } catch {
     throw createError({ statusCode: 502, statusMessage: 'Failed to deliver message' })
