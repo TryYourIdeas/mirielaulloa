@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* ————— Earth palette ————— */
+  --color-sand-50: #fbf8f1;
+  --color-sand-100: #f5efe2;
+  --color-sand-200: #ebe0c9;
+  --color-sand-300: #dccbab;
+  --color-sand-400: #c9b187;
+
+  --color-ink-500: #55705f;
+  --color-ink-600: #3c5345;
+  --color-ink-700: #2b4035;
+  --color-ink-800: #1d2f26;
+  --color-ink-900: #14231c;
+  --color-ink-950: #0c1712;
+
+  --color-clay-100: #f8e4d8;
+  --color-clay-200: #efc6ae;
+  --color-clay-300: #e3a07d;
+  --color-clay-400: #d67d51;
+  --color-clay-500: #c65a2b;
+  --color-clay-600: #a84a22;
+  --color-clay-700: #873b1d;
+
+  --color-gold-300: #ecc98f;
+  --color-gold-400: #ddab5e;
+  --color-gold-500: #c08a3e;
+  --color-gold-600: #9c6d2c;
+
+  --color-moss-300: #b9cdbc;
+  --color-moss-400: #93af99;
+  --color-moss-500: #6f9178;
+  --color-moss-600: #55755e;
+
+  /* ————— Type ————— */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* ————— Motion ————— */
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sand-50 text-ink-900 font-sans antialiased;
+}
+
+::selection {
+  background: var(--color-clay-500);
+  color: var(--color-sand-50);
+}
+
+/* ————— Reveal on scroll ————— */
+/* Content stays visible without JavaScript (SSR/no-JS). Once the client
+   plugin adds .js to <html>, .reveal is hidden and animated on scroll. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ————— Film grain ————— */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}

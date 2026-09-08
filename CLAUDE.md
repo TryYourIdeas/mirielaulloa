@@ -17,21 +17,41 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-This is a **Nuxt 4** content-driven site built on **Nuxt Content v3**.
+**Nuxt 4** single-page portfolio (mirielaulloa.com) styled with **Tailwind CSS v4**.
 
-- `content.config.ts` defines a single `content` page collection sourced from everything under `content/` (`content/index.md`, `content/about.md`, etc.). Content is compiled into a local SQLite DB at `.data/content/contents.sqlite` (gitignored, rebuilt on dev/build).
-- `app/pages/[...slug].vue` is a catch-all route: it queries the `content` collection by `route.path` via `queryCollection('content').path(route.path).first()` and renders the result with `<ContentRenderer>`, 404ing if no matching page exists. Adding a new page = adding a new Markdown file under `content/`, not a new route file.
-- `app/app.vue` is the root shell (`NuxtRouteAnnouncer` + `NuxtPage`) — no layouts yet.
-- `app/components/` holds ad-hoc Vue SFCs (currently example-only: `Counter.vue`, `Alert.vue`).
+### Home page — redesigned trilingual one-pager
+
+- `app/pages/index.vue` composes the whole landing page: `Topbar`, `Hero`, `AiSection`, `Ways`, `Areas`, `Maps`, `Journey` (incl. publications), `Tools`, `Contact` (+ `ContactForm`) and a floating `WhatsAppFloat`.
+- The site copy is **trilingual (ES base · EN · PT)** and lives in `app/lib/content.ts` (`es`/`en`/`pt` objects, typed via `SiteCopy`). All visible text should be added there, not hardcoded in components.
+- `app/composables/useI18n.ts` is a light SSR-safe language store: default `es`, persisted to the `mus-lang` cookie + localStorage, auto-detected from `navigator.language` after hydration. `useSiteHead()` (used from `app/app.vue`) keeps `<html lang>`, `<title>`, fonts, favicon and description in sync.
+- `app/components/` holds presentational SFCs. Small shared pieces: `Kicker`, `SectionTitle`, `Reveal` (scroll-reveal), `TopoBackground` (procedural SVG contour background), `LanguageSwitch`, plus inline SVG icon components (`ArrowUpRight`, `WhatsAppIcon`, `LinkedInIcon`, …).
+- `app/lib/cn.ts` provides the `cn()` class-merge helper (clsx + tailwind-merge).
+
+### Styling — Tailwind CSS v4 (not the Nuxt v3 module)
+
+- Tailwind v4 is wired through the `@tailwindcss/vite` plugin in `nuxt.config.ts` and the global stylesheet `app/assets/css/main.css` (`@import "tailwindcss"`).
+- The design tokens live in that file's `@theme` block: earth palette (`sand`/`ink`/`clay`/`gold`/`moss`), display (`Fraunces`) + sans (`Manrope`) fonts loaded from Google Fonts, and keyframe animations (`marquee`, `float`, `pulse-soft`). Extend tokens there — there is **no** `tailwind.config` file.
+- Class utilities assume the v4 spacing scale (e.g. `h-4.5`, `h-13`, `top-18`) — do not "fix" them to v3-only classes.
+- `app/plugins/client-js.client.ts` adds `.js` to `<html>` so the `.reveal` scroll animation only runs with JS; content stays visible for crawlers/no-JS.
+
+### Nuxt Content pages (secondary)
+
+- Nuxt Content v3 is still enabled: `content.config.ts` defines one `content` page collection from everything under `content/`, compiled to `.data/content/contents.sqlite` (gitignored, rebuilt on dev/build).
+- `app/pages/[...slug].vue` is the catch-all that renders those Markdown pages via `<ContentRenderer>` (e.g. `/about`) — `pages/index.vue` wins for `/`. Adding a content page = adding a Markdown file under `content/`.
+
+### Contact form backend
+
+- The dark Contact section includes an email form (`ContactForm.vue`) that POSTs to the Nitro route `server/api/contact.post.ts`.
+- The route validates the body (`server/utils/validateContact.ts`) and forwards it to the user-supplied endpoint from the `contactApiEndpoint`/`contactApiKey` runtime config (env: `NUXT_CONTACT_API_ENDPOINT`/`NUXT_CONTACT_API_KEY`, documented in `.env.example`). It never leaks the upstream URL/key to the client.
 
 ### Modules enabled (`nuxt.config.ts`)
 
-`@nuxt/content`, `@nuxt/a11y`, `@nuxt/icon`, `@nuxt/image`, `@nuxt/scripts`, `@nuxt/test-utils`, `@comark/nuxt`, `@nuxtjs/leaflet`, `@nuxtjs/seo`, `@nuxtjs/tailwindcss`, `@pinia/nuxt`, `@vueuse/nuxt`.
+`@nuxt/content`, `@nuxt/a11y`, `@nuxt/icon`, `@nuxt/image`, `@nuxt/scripts`, `@nuxt/test-utils`, `@comark/nuxt`, `@nuxtjs/leaflet`, `@nuxtjs/seo`, `@pinia/nuxt`, `@vueuse/nuxt` — plus `@tailwindcss/vite` and the global CSS entry.
 
 ### Testing setup
 
 - Two separate Vitest projects are configured in `vitest.config.ts`: a plain `node` environment project for pure unit tests (`test/unit/`), and a Nuxt-aware project (`test/nuxt/`) using `@nuxt/test-utils`' `defineVitestProject` with `happy-dom`, for mounting components via `mountSuspended`.
-- Playwright e2e tests live in `tests/` (separate from `test/`) and use `@nuxt/test-utils/playwright`'s `test`/`expect`, which auto-boots the Nuxt app (`goto(path, { waitUntil: 'hydration' })`).
+- Playwright e2e tests live in `tests/` (separate from `test/`) and use `@nuxt/test-utils/playwright`'s `test`/`expect`, which auto-boots the Nuxt app (`goto(path, { waitUntil: 'hydration' })`). Note: the language can switch to `en` after hydration based on the browser locale — keep e2e assertions structural or language-tolerant where possible.
 
 ## User's global git/style preferences (from CLAUDE.md)
 

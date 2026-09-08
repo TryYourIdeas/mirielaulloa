@@ -1,20 +1,48 @@
 import { expect, test } from '@nuxt/test-utils/playwright'
 
-test('nav links scroll to each section', async ({ page, goto }) => {
+const NAV_SECTIONS: Array<[string, string]> = [
+  ['#areas', 'areas'],
+  ['#ai', 'ai'],
+  ['#maps', 'maps'],
+  ['#journey', 'journey'],
+  ['#publications', 'publications'],
+]
+
+test('renders the redesigned single-page site with all sections', async ({ page, goto }) => {
   await goto('/', { waitUntil: 'hydration' })
 
-  const sections: Array<[string, string]> = [
-    ['GIS', 'gis'],
-    ['Modeling', 'modeling'],
-    ['Experience', 'experience'],
-    ['Publications', 'publications'],
-    ['Contact', 'contact'],
-  ]
+  await expect(page).toHaveTitle(/Miriela Ulloa/)
 
-  for (const [label, id] of sections) {
-    await page.getByRole('link', { name: label }).click()
+  for (const [, id] of NAV_SECTIONS) {
+    await expect(page.locator(`#${id}`)).toBeVisible()
+  }
+  await expect(page.locator('#contact')).toBeVisible()
+  await expect(page.locator('#contact-form')).toBeVisible()
+
+  // New design hero asset loads
+  await expect(page.locator('#top img[src="/images/hero-geologist.jpg"]')).toBeVisible()
+})
+
+test('topbar links scroll to each section', async ({ page, goto }) => {
+  await goto('/', { waitUntil: 'hydration' })
+
+  for (const [href, id] of NAV_SECTIONS) {
+    await page.locator('header nav[aria-label="Main"] a[href="' + href + '"]').click()
     await expect(page.locator(`#${id}`)).toBeInViewport()
   }
+})
+
+test('language switch updates the document language and the copy', async ({ page, goto }) => {
+  await goto('/', { waitUntil: 'hydration' })
+
+  await page.locator('header').getByRole('tab', { name: 'PT' }).click()
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt')
+  await expect(page.locator('h1')).toContainText(/Da rocha ao/i)
+
+  await page.locator('header').getByRole('tab', { name: 'EN' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('h1')).toContainText(/From the rock to/i)
 })
 
 test('submits the contact form successfully', async ({ page, goto }) => {
@@ -23,10 +51,18 @@ test('submits the contact form successfully', async ({ page, goto }) => {
   })
 
   await goto('/', { waitUntil: 'hydration' })
+
   await page.locator('#contact-name').fill('Jane Doe')
   await page.locator('#contact-email').fill('jane@example.com')
   await page.locator('#contact-message').fill('Hello there')
-  await page.getByRole('button', { name: 'Send message' }).click()
+  await page.locator('#contact-form button[type="submit"]').click()
 
-  await expect(page.locator('#contact').getByRole('status')).toContainText('Message sent')
+  await expect(page.locator('#contact-form [role="status"]')).toBeVisible()
+  await expect(page.locator('#contact-form [role="status"]')).toContainText(/enviad|sent/i)
+})
+
+test('content-driven pages still render (e.g. /about)', async ({ page, goto }) => {
+  await goto('/about', { waitUntil: 'hydration' })
+
+  await expect(page.locator('body')).toContainText('About Content Version 3')
 })

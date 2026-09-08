@@ -1,4 +1,10 @@
+<script setup lang="ts">
+useSiteHead();
+</script>
+
 <template>
-  <NuxtRouteAnnouncer />
-  <NuxtPage />
+  <div>
+    <NuxtRouteAnnouncer />
+    <NuxtPage />
+  </div>
 </template>

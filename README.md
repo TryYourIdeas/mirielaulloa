@@ -1,75 +1,36 @@
-# Nuxt Content Starter
+# mirielaulloa.com — Nuxt portfolio
 
-Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more.
+Trilingual (ES · EN · PT) single-page portfolio for Miriela Ulloa Santana — geologist,
+MSc and GIS specialist — built with **Nuxt 4** and styled with **Tailwind CSS v4**.
 
-## Setup
+## Highlights
 
-Make sure to install dependencies:
+- Redesigned landing page (`app/pages/index.vue`) composed of small components in
+  `app/components/` (Topbar, Hero, AI section, Ways, Areas, Maps, Journey +
+  publications, Tools, Contact).
+- Site copy is centralized in `app/lib/content.ts` for Spanish (base), English and
+  Portuguese, switched via `app/composables/useI18n.ts` (cookie + localStorage,
+  SSR-safe).
+- Contact section offers WhatsApp / LinkedIn / SpatialNode links plus an email form
+  that forwards through `server/api/contact.post.ts` to a configured endpoint
+  (`NUXT_CONTACT_API_ENDPOINT` / `NUXT_CONTACT_API_KEY` — see `.env.example`).
+- Nuxt Content v3 pages are still supported under `content/` (e.g. `/about`), served
+  by the `app/pages/[...slug].vue` catch-all.
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Commands
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm install        # install dependencies
+npm run dev        # dev server at http://localhost:3000
+npm run build      # production build
+npm run preview    # preview the production build
+npm run test:unit  # Vitest unit project (test/unit)
+npm run test:nuxt  # Vitest Nuxt project (test/nuxt)
+npm run test:e2e   # Playwright end-to-end tests (tests/)
 ```
 
-## Production
+## Styling
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Tailwind v4 is wired via the `@tailwindcss/vite` plugin; design tokens (earth palette,
+fonts, animations) are defined in the `@theme` block of `app/assets/css/main.css`.
+There is no `tailwind.config` file — extend tokens in `main.css`.

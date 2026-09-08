@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/content',
@@ -10,12 +12,15 @@ export default defineNuxtConfig({
     '@comark/nuxt',
     '@nuxtjs/leaflet',
     '@nuxtjs/seo',
-    '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
     '@vueuse/nuxt',
   ],
   devtools: { enabled: true },
   compatibilityDate: '2024-04-03',
+  css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   site: {
     name: 'Miriela Ulloa',
   },
