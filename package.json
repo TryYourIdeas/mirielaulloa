@@ -2,18 +2,24 @@
   "name": "mirielaulloa",
   "private": true,
   "type": "module",
+  "version": "0.0.1",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "test": "vitest",
+
     "test:watch": "vitest --watch",
     "test:coverage": "vitest --coverage",
     "test:unit": "vitest --project unit",
     "test:nuxt": "vitest --project nuxt",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+
+    "test": "vitest run",
+    "preversion": "npm test",
+    "version": "npm run build && ./deploy-direct-prod-notes.sh",
+    "postversion": ""
   },
   "dependencies": {
     "@comark/nuxt": "^0.6.2",
