@@ -5,6 +5,7 @@ import type { Translation } from '~/components/admin/TranslationEditor.vue'
 definePageMeta({ middleware: 'admin-auth' })
 
 const route = useRoute()
+const backgroundTasks = useBackgroundTasks()
 const router = useRouter()
 const id = String(route.params.id)
 const isNew = id === 'new'
@@ -40,6 +41,8 @@ if (!isNew) {
     translations.value = saved.value?.translations ?? []
     // Editing a translation that failed to load would overwrite it.
     loadFailed.value = Boolean(translationsError.value)
+    // Loaded during rendering, so a reload in mid-translation shows the language already locked.
+    await backgroundTasks.refresh(requestFetch as typeof $fetch).catch(() => {})
   }
 }
 

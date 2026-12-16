@@ -5,6 +5,8 @@ import { requireArticle } from '../../../../../utils/articleRequest'
 import { htmlToMarkdown } from '../../../../../utils/markdown'
 import { httpError } from '../../../../../utils/httpError'
 import { requireLocale, toTranslationDto } from '../../../../../utils/translationRequest'
+import { hasActiveRunningTask, markProcessed } from '../../../../../lib/tasks/store'
+import { publishTaskEvent } from '../../../../../lib/tasks/events'
 
 export default defineEventHandler(async (event) => {
   await requireAdminSession(event)
@@ -16,6 +18,10 @@ export default defineEventHandler(async (event) => {
   const title = text(input.title)
   const bodyHtml = text(input.bodyHtml)
   if (!title || !hasContent(bodyHtml)) throw httpError(400, 'El título y el texto son obligatorios')
+
+  if (await hasActiveRunningTask('article', id, locale)) {
+    throw httpError(409, 'Se está generando un borrador para este idioma. Espera a que termine.')
+  }
 
   const values = {
     title,
@@ -29,6 +35,11 @@ export default defineEventHandler(async (event) => {
     .values({ articleId: id, locale, ...values })
     .onConflictDoUpdate({ target: [articleTranslations.articleId, articleTranslations.locale], set: values })
     .returning()
+
+  // Saving closes the AI draft that was waiting for review.
+  for (const task of await markProcessed('article', id, locale)) {
+    publishTaskEvent({ id: task.id, type: task.type, status: 'processed' })
+  }
 
   return { translation: toTranslationDto(row!) }
 })
