@@ -45,4 +45,13 @@ describe('Topbar', () => {
     expect(component.find('button[aria-label="Open menu"]').exists()).toBe(true)
     expect(component.find('button[aria-label="Open menu"]').attributes('aria-expanded')).toBe('false')
   })
+
+  it('points section links back to the home page from elsewhere, and links the articles', async () => {
+    const component = await mountSuspended(Topbar, { route: '/articles' })
+    const nav = component.find('nav[aria-label="Main"]')
+
+    expect(nav.find('a[href="/#areas"]').exists()).toBe(true)
+    expect(nav.find('a[href="/#contact"]').exists()).toBe(true)
+    expect(nav.find('a[href="/articles"]').text()).toBe('Artículos')
+  })
 })

@@ -165,7 +165,7 @@ components:
     PublicArticle:
       allOf:
         - { $ref: '#/components/schemas/PublicSummary' }
-        - { type: object, properties: { body: { type: string, description: Markdown }, author: { type: [string, 'null'] } } }
+        - { type: object, properties: { bodyHtml: { type: string, description: 'Rendered from Markdown with raw HTML disabled' }, author: { type: [string, 'null'] } } }
     Translation:
       type: object
       properties:
