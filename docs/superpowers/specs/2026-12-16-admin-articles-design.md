@@ -69,15 +69,15 @@ site; screens are mocked in Stitch first.
 - Images: JPEG, PNG, WebP or GIF up to 5 MB, uploaded to S3.
 
 ### Errors
-Database down: article pages and admin show an error, the rest of the site works. S3 or
+Database down: article pages and admin show an error, the rest of the site works. (This needs the
+login module's every-request database setup limited to admin paths.) S3 or
 Anthropic not configured: that one action fails with a clear message. Duplicate slug: 409.
 
 ### Environment (`.env.example`, all read at runtime)
 - Postgres: `DATABASE_URL`
 - S3: `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_S3_BUCKET`,
   `AWS_S3_BUCKET_DIR`, `AWS_S3_BASE_URL`
-- Login: `ADMIN_EMAIL`, `NUXT_IAM_URL`, `NUXT_IAM_APP_ID`, `NUXT_IAM_APP_SECRET`,
-  `NUXT_SESSION_PASSWORD`
+- Login: `ADMIN_EMAIL`, `NUXT_IAM_URL`, `NUXT_IAM_APP_ID`, `NUXT_IAM_APP_SECRET`
 - Translation: `ANTHROPIC_API_KEY`; optional `ANTHROPIC_BASE_URL`, `NEWS_TRANSLATION_MODEL`
   (default `claude-sonnet-5-5`), `NEWS_TRANSLATION_MAX_TOKENS`, `TASKS_*`
 - Tests only, never in production: `ALLOW_ADMIN_TEST_LOGIN`
