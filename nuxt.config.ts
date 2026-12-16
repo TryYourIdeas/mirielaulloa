@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
@@ -23,6 +24,11 @@ export default defineNuxtConfig({
   },
   site: {
     name: 'Miriela Ulloa',
+  },
+  nitro: {
+    serverAssets: [
+      { baseName: 'migrations', dir: fileURLToPath(new URL('./server/db/migrations', import.meta.url)) },
+    ],
   },
   runtimeConfig: {
     contactApiEndpoint: '',
