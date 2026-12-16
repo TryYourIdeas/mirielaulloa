@@ -11,7 +11,7 @@ export interface Translation {
 }
 
 const props = defineProps<{ articleId: string, locale: 'en' | 'pt', translation: Translation | null, sourceUpdatedAt: string }>()
-const emit = defineEmits<{ saved: [translation: Translation], deleted: [] }>()
+const emit = defineEmits<{ saved: [translation: Translation], deleted: [], dirty: [value: boolean] }>()
 
 const title = ref(props.translation?.title ?? '')
 const description = ref(props.translation?.description ?? '')
@@ -30,6 +30,12 @@ const ready = computed(() => (task.value?.status === 'succeeded' ? task.value : 
 
 // True once the form has been edited since it was loaded, saved or filled from a draft.
 const dirty = ref(false)
+watch(dirty, (value) => emit('dirty', value))
+let edits = 0
+function markDirty() {
+  edits += 1
+  dirty.value = true
+}
 const appliedTaskId = ref('')
 const pendingDraft = computed(() => (ready.value && ready.value.id !== appliedTaskId.value && dirty.value ? ready.value : null))
 
@@ -102,13 +108,14 @@ async function save() {
   saving.value = true
   error.value = ''
   notice.value = ''
+  const sent = edits
   try {
     const { translation } = await $fetch<{ translation: Translation }>(path.value, {
       method: 'PUT',
       body: { title: title.value, description: description.value, bodyHtml: bodyHtml.value, status: status.value },
     })
     notice.value = 'Traducción guardada.'
-    dirty.value = false
+    if (edits === sent) dirty.value = false
     emit('saved', translation)
     await refresh().catch(() => {})
   } catch (err) {
@@ -135,7 +142,7 @@ async function remove() {
 </script>
 
 <template>
-  <form class="space-y-5" @submit.prevent="save" @input="dirty = true" @change="dirty = true">
+  <form class="space-y-5" @submit.prevent="save" @input="markDirty" @change="markDirty">
     <p v-if="error" role="alert" class="rounded-lg bg-clay-100 p-3 text-clay-700">{{ error }}</p>
     <p v-if="notice" role="status" class="text-ink-600">{{ notice }}</p>
     <p v-if="stale" role="status" class="rounded-lg border border-gold-400 p-3 text-ink-800">El texto en español cambió después de esta traducción.</p>
@@ -170,7 +177,7 @@ async function remove() {
         <option value="published">Publicado</option>
       </select>
     </div>
-    <AdminRichText v-model="bodyHtml" label="Texto" :read-only="locked" @user-edit="dirty = true" />
+    <AdminRichText v-model="bodyHtml" label="Texto" :read-only="locked" @user-edit="markDirty" />
 
     <div class="flex flex-wrap gap-3">
       <button type="submit" :class="adminButton" :disabled="locked || saving || incomplete">

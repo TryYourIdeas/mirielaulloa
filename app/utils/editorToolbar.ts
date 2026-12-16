@@ -6,3 +6,6 @@ export const EDITOR_TOOLBAR = [
   ['blockquote', 'code-block', 'link'],
   ['clean'],
 ]
+
+/** What the editor accepts at all, so pasted formatting that would not survive saving is dropped on paste. */
+export const EDITOR_FORMATS = ['header', 'bold', 'italic', 'list', 'indent', 'blockquote', 'code', 'code-block', 'link']

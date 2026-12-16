@@ -22,7 +22,11 @@ function load(html: string) {
 function onReady(editor: Editor) {
   quill = editor
   load(props.modelValue)
+  quill.enable(!props.readOnly)
 }
+
+// vue-quill reads its own readOnly prop only when the editor is created.
+watch(() => props.readOnly, (readOnly) => quill?.enable(!readOnly))
 
 watch(() => props.modelValue, (value) => {
   if (value !== current) load(value)
@@ -44,7 +48,7 @@ function onTextChange(event: { source?: string }) {
         theme="snow"
         content-type="html"
         :toolbar="EDITOR_TOOLBAR"
-        :read-only="readOnly"
+        :options="{ formats: EDITOR_FORMATS }"
         class="min-h-64 bg-white text-ink-900"
         @ready="onReady"
         @text-change="onTextChange"

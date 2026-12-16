@@ -9,16 +9,37 @@ const textOf = (node: ElementContent): string =>
 
 const element = (tagName: string, children: ElementContent[]): Element => ({ type: 'element', tagName, properties: {}, children })
 
-/** Quill 2 writes every list as <ol> with the real kind on each item; split it back into <ul> and <ol>. */
+const INDENT = /^ql-indent-(\d+)$/
+function indentOf(item: Element): number {
+  for (const name of (item.properties.className as string[] | undefined) ?? []) {
+    const match = INDENT.exec(name)
+    if (match) return Number(match[1])
+  }
+  return 0
+}
+
+/**
+ * Quill 2 writes every list as one flat <ol>, with the real kind and the indent level on each item;
+ * rebuild the nested <ul> and <ol> lists.
+ */
 function splitList(list: Element): Element[] {
-  const lists: Element[] = []
+  const roots: Element[] = []
+  const open: Element[] = [] // the list being filled at each depth
   for (const item of list.children.filter(isElement)) {
     const tag = item.properties.dataList === 'bullet' ? 'ul' : 'ol'
+    const depth = Math.min(indentOf(item), open.length)
     item.children = item.children.filter((child) => !(child.type === 'element' && hasClass(child, 'ql-ui')))
-    if (lists.at(-1)?.tagName !== tag) lists.push(element(tag, []))
-    lists.at(-1)!.children.push(item)
+    open.length = Math.min(open.length, depth + 1)
+    if (open[depth]?.tagName !== tag) {
+      const nested = element(tag, [])
+      const parent = open[depth - 1]?.children.at(-1) as Element | undefined
+      if (parent) parent.children.push(nested)
+      else roots.push(nested)
+      open[depth] = nested
+    }
+    open[depth]!.children.push(item)
   }
-  return lists
+  return roots
 }
 
 function normalize(node: Root | Element) {

@@ -46,7 +46,7 @@ if (!isNew) {
   }
 }
 
-const { state, markModified, submit } = useSaveState(async () => {
+const { state, unsaved, markModified, submit } = useSaveState(async () => {
   error.value = ''
   try {
     if (isNew) {
@@ -61,6 +61,9 @@ const { state, markModified, submit } = useSaveState(async () => {
     throw err
   }
 })
+
+const dirtyTranslations = reactive({ en: false, pt: false })
+useUnsavedGuard(() => unsaved.value || dirtyTranslations.en || dirtyTranslations.pt)
 
 function update(value: ArticleInput) {
   article.value = value
@@ -108,6 +111,7 @@ function update(value: ArticleInput) {
             :locale="locale"
             :translation="translationFor(locale)"
             :source-updated-at="textUpdatedAt"
+            @dirty="dirtyTranslations[locale] = $event"
             @saved="replaceTranslation(locale, $event)"
             @deleted="replaceTranslation(locale)"
           />
