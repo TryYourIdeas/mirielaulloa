@@ -45,6 +45,12 @@ export default defineNuxtConfig({
   site: {
     name: 'Miriela Ulloa',
   },
+  robots: {
+    disallow: ['/admin', '/api/'],
+  },
+  sitemap: {
+    exclude: ['/admin/**'],
+  },
   nitro: {
     serverAssets: [
       { baseName: 'migrations', dir: fileURLToPath(new URL('./server/db/migrations', import.meta.url)) },
