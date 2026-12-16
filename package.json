@@ -19,7 +19,8 @@
     "version": "npm run build && ./deploy-direct-prod-notes.sh",
     "postversion": "",
     "db:generate": "drizzle-kit generate",
-    "test:api": "vitest run --project api --coverage.enabled=false"
+    "test:api": "vitest run --project api --coverage.enabled=false",
+    "check:secrets": "scripts/check-output-secrets.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",

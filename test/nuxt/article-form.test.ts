@@ -3,6 +3,7 @@ import { defineComponent, h, ref } from 'vue'
 import { renderSuspended } from '@nuxt/test-utils/runtime'
 import { fireEvent, screen } from '@testing-library/vue'
 import ArticleForm from '~/components/admin/ArticleForm.vue'
+import { EDITOR_TOOLBAR } from '~/utils/editorToolbar'
 import type { ArticleInput } from '~~/shared/utils/article'
 
 vi.mock('@vueup/vue-quill', () => ({ QuillEditor: { template: '<div />' } }))
@@ -22,6 +23,12 @@ async function render(initial: ArticleInput, isNew: boolean) {
 }
 
 describe('AdminArticleForm', () => {
+  it('offers only formatting that survives being saved', () => {
+    for (const lost of ['underline', 'color', 'background', 'align', 'font', 'size']) {
+      expect(JSON.stringify(EDITOR_TOOLBAR)).not.toContain(lost)
+    }
+  })
+
   it('labels every field', async () => {
     await render(empty, true)
     for (const label of ['Título', 'Slug', 'Descripción', 'Categoría', 'Estado', 'Autor', 'Imagen']) {

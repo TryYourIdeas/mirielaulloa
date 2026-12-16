@@ -33,7 +33,7 @@ export default defineNuxtConfig({
   hooks: {
     // Replaced by server/plugins/iam-migrate.ts, which only runs on paths that need the database.
     'nitro:config'(config) {
-      config.plugins = (config.plugins ?? []).filter((plugin) => !/nuxt-iam-client[\\/]src[\\/]runtime[\\/]server[\\/]plugins[\\/]migrate/.test(plugin))
+      config.plugins = (config.plugins ?? []).filter((plugin) => !/nuxt-iam-client[\\/]src[\\/]runtime[\\/]server[\\/]plugins[\\/]migrate/.test(String(plugin)))
     },
   },
   devtools: { enabled: true },
@@ -52,6 +52,8 @@ export default defineNuxtConfig({
     exclude: ['/admin/**'],
   },
   nitro: {
+    // Lets scripts/check-output-secrets.sh build elsewhere; unset for normal builds.
+    ...(process.env.BUILD_OUTPUT_DIR ? { output: { dir: process.env.BUILD_OUTPUT_DIR } } : {}),
     serverAssets: [
       { baseName: 'migrations', dir: fileURLToPath(new URL('./server/db/migrations', import.meta.url)) },
     ],

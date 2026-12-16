@@ -2,7 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Articles and admin
+
+`/admin` edits articles stored in Postgres; `/articles` shows them. See `docs/admin-articles.md`.
+- Server code: `server/api/{articles,admin}`, `server/db`, `server/lib/tasks` (AI translation tasks).
+- Always import `useI18n` from `~/composables/useI18n`: the auto-imported one is a nuxt-seo stub.
+- Only paths listed in `server/utils/needsDatabase.ts` may touch Postgres; the rest works without it.
+- Never read secrets with `process.env` in `nuxt.config.ts`; run `npm run check:secrets` after config changes.
+- After changing `server/db/schema.ts` run `npm run db:generate` and commit the new migration.
+
 ## Commands
+
+- `npm run test:api` — server tests against local Postgres (`docker compose up -d`)
 
 - `npm run dev` — start dev server at `http://localhost:3000`
 - `npm run build` / `npm run preview` — production build / preview
