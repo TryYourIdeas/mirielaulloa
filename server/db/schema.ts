@@ -20,6 +20,8 @@ export const articles = pgTable(
     category: text('category', { enum: ['geology', 'exploration', 'gis', 'ai', 'news'] }).notNull().default('news'),
     status: text('status', { enum: ['draft', 'published'] }).notNull().default('draft'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
+    /** When the title, description or body last changed: translations older than this may be stale. */
+    textUpdatedAt: timestamp('text_updated_at', { withTimezone: true }).notNull().defaultNow(),
     ...timestamps,
   },
   (table) => [index('articles_status_published_idx').on(table.status, table.publishedAt)],
