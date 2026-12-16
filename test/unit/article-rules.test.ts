@@ -45,6 +45,16 @@ describe('HTML and Markdown', () => {
     for (const part of ['## Título', 'uno', '[enlace](https://x.com)', '**negrita**']) expect(once).toContain(part)
   })
 
+  it('keeps the lists and code blocks the editor produces', () => {
+    const item = (kind: string, text: string) => `<li data-list="${kind}"><span class="ql-ui" contenteditable="false"></span>${text}</li>`
+    const html = `<ol>${item('bullet', 'uno')}${item('bullet', 'dos')}${item('ordered', 'primero')}${item('ordered', 'segundo')}</ol>`
+      + '<div class="ql-code-block-container"><div class="ql-code-block">a = 1</div><div class="ql-code-block">b = 2</div></div>'
+    const md = htmlToMarkdown(html)
+    expect(md).toMatch(/^-\s+uno\n-\s+dos/m)
+    expect(md).toMatch(/^1\.\s+primero\n2\.\s+segundo/m)
+    expect(md).toContain('```\na = 1\nb = 2\n```')
+  })
+
   it('does not pass raw HTML through to the editor', () => {
     expect(markdownToHtml('<script>alert(1)</script>')).not.toContain('<script>')
   })
