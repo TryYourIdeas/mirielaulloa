@@ -128,7 +128,7 @@ Modify `app/lib/content.ts` (`nav.articles`, `articles` block with category labe
 **Interfaces:** Produces `GET /api/articles?lang=&category=` → `{ articles: { slug, title, description, image, category, publishedAt }[] }`;
 `GET /api/articles/:slug?lang=` → same plus `body` (Markdown), `author`.
 
-- [ ] Failing tests: draft absent from list and 404 by slug; `lang=en` without a published translation returns Spanish; with one, English; unknown `lang` or `category` is ignored; list newest first. Topbar: on `/` section links stay `#areas`, elsewhere `/#areas`; an `Artículos` link to `/articles` exists. List page shows the error copy when the API fails.
+- [ ] Failing tests: draft absent from list and 404 by slug; `lang=en` without a published translation returns Spanish; with one, English; unknown `lang` or `category` is ignored; list newest first. Topbar: on `/` section links stay `#areas`, elsewhere `/#areas`; an `Artículos` link to `/articles` exists. List page shows the error copy when the API fails, and its category buttons filter the list (`?category=` in the URL).
 - [ ] Implement from `REF/server/api/news/*`; render `body` with `<Markdown :value>`; per-article title, description and OG image via `useSeoMeta`.
 - [ ] Tests pass; commit `feat: add public article pages`.
 
