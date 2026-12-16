@@ -15,7 +15,27 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@pinia/nuxt',
     '@vueuse/nuxt',
+    ['nuxt-iam-client', {
+      instances: [{
+        instanceId: 'admin',
+        // Empty on purpose: anything written here is copied into .output. The server reads
+        // NUXT_IAM_URL, NUXT_IAM_APP_ID and NUXT_IAM_APP_SECRET when it starts.
+        iam: { url: '', appId: '', appSecret: '' },
+        routePrefix: '/api/admin/auth/iam',
+        composableAlias: 'useIamAuth',
+        authenticatedPath: '/admin/authenticated',
+        afterLoginPath: '/admin/authenticated',
+        notAuthenticatedPath: '/admin/not-authenticated',
+        afterLogoutPath: '/admin/login',
+      }],
+    }],
   ],
+  hooks: {
+    // Replaced by server/plugins/iam-migrate.ts, which only runs on paths that need the database.
+    'nitro:config'(config) {
+      config.plugins = (config.plugins ?? []).filter((plugin) => !/nuxt-iam-client[\\/]src[\\/]runtime[\\/]server[\\/]plugins[\\/]migrate/.test(plugin))
+    },
+  },
   devtools: { enabled: true },
   compatibilityDate: '2024-04-03',
   css: ['~/assets/css/main.css'],

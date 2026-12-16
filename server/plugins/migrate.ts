@@ -8,16 +8,12 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('request', async (event) => {
     if (getHeader(event, 'x-nitro-prerender') || !needsDatabase(event.path)) return
 
+    // Nitro only logs errors thrown from this hook, so a failure is reported here and the route then
+    // fails on its own query.
     migration ??= runMigrations(useStorage('assets:migrations')).catch((error) => {
       console.error('Database migration failed:', error)
       migration = null // retry on the next request
-      throw error
     })
-
-    try {
-      await migration
-    } catch {
-      throw createError({ statusCode: 503, statusMessage: 'Database unavailable' })
-    }
+    await migration
   })
 })
