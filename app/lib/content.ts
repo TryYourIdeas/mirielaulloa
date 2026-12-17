@@ -24,6 +24,7 @@ const es = {
   },
   nav: {
     articles: "Artículos",
+    atlas: "Atlas de rocas",
     areas: "Especialidades",
     ia: "IA & ML",
     maps: "Mapas",
@@ -323,6 +324,7 @@ const en: SiteCopy = {
   },
   nav: {
     articles: "Articles",
+    atlas: "Rock atlas",
     areas: "Expertise",
     ia: "AI & ML",
     maps: "Maps",
@@ -620,6 +622,7 @@ const pt: SiteCopy = {
   },
   nav: {
     articles: "Artigos",
+    atlas: "Atlas de rochas",
     areas: "Especialidades",
     ia: "IA & ML",
     maps: "Mapas",

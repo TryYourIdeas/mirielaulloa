@@ -55,3 +55,12 @@ describe('Topbar', () => {
     expect(nav.find('a[href="/articles"]').text()).toBe('Artículos')
   })
 })
+
+describe('Topbar atlas link', () => {
+  it('leads to the rock atlas as a full page load, on desktop and mobile', async () => {
+    const component = await mountSuspended(Topbar)
+
+    expect(component.find('nav[aria-label="Main"] a[href="/insidethestone"]').text()).toBe('Atlas de rocas')
+    expect(component.find('nav[aria-label="Mobile"] a[href="/insidethestone"]').exists()).toBe(true)
+  })
+})

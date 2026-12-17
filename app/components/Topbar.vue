@@ -89,6 +89,13 @@ function closeMenu() {
         >
           {{ t.nav.articles }}
         </NuxtLink>
+        <!-- A page served from public/, so a plain link: the router does not know it. -->
+        <a
+          href="/insidethestone"
+          class="text-[13px] font-bold tracking-wide text-ink-700 transition-colors hover:text-clay-600"
+        >
+          {{ t.nav.atlas }}
+        </a>
         <a
           :href="`${base}#contact`"
           class="rounded-full bg-ink-800 px-5 py-2.5 text-[13px] font-bold text-sand-50 shadow-sm transition-all duration-300 hover:bg-clay-600 hover:shadow-lg hover:shadow-clay-500/25"
@@ -176,6 +183,13 @@ function closeMenu() {
         >
           {{ t.nav.articles }}
         </NuxtLink>
+        <a
+          href="/insidethestone"
+          class="border-b border-sand-200 py-5 font-display text-3xl font-medium text-ink-900 hover:text-clay-600"
+          @click="closeMenu"
+        >
+          {{ t.nav.atlas }}
+        </a>
         <a
           :href="`${base}#contact`"
           class="mt-6 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-clay-600 px-7 py-4 text-sm font-bold text-sand-50"

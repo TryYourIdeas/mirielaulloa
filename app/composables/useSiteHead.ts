@@ -3,9 +3,6 @@ import { useI18n } from "../composables/useI18n";
 const FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap";
 
-const FAVICON_HREF =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%A8%3C/text%3E%3C/svg%3E";
-
 const DESCRIPTION =
   "Miriela Ulloa Santana — Geologist, Master of Science and GIS specialist. Geological mapping, mineral resources databases and spatial analysis. Cuba · Chile · Brazil.";
 
@@ -32,7 +29,7 @@ export function useSiteHead() {
       { name: "theme-color", content: "#0c1712" },
     ],
     link: [
-      { rel: "icon", href: FAVICON_HREF },
+      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",

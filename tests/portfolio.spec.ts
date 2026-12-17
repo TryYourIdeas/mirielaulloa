@@ -66,3 +66,25 @@ test('content-driven pages still render (e.g. /about)', async ({ page, goto }) =
 
   await expect(page.locator('body')).toContainText('About Content Version 3')
 })
+
+test("uses the site's own favicon", async ({ page, goto }) => {
+  await goto("/", { waitUntil: "hydration" });
+  await expect(page.locator('head link[rel="icon"]').last()).toHaveAttribute("href", "/favicon.ico");
+  expect((await page.request.get("/favicon.ico")).ok()).toBe(true);
+});
+
+test("opens the rock atlas from the menu, in the visitor's language, with a way back", async ({ page, goto }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await goto("/", { waitUntil: "hydration" });
+  await page.locator('nav[aria-label="Main"]').getByRole("button", { name: /^PT$/i }).or(page.locator('nav[aria-label="Main"]').getByRole("tab", { name: /^PT$/i })).click();
+  await page.locator('nav[aria-label="Main"] a[href="/insidethestone"]').click();
+
+  await expect(page).toHaveURL(/\/insidethestone$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", /^pt/);
+  await expect(page.locator(".rockcard").first()).toBeVisible();
+
+  await page.locator(".language-switch").getByRole("button", { name: "EN" }).click();
+  await page.locator('a[data-home]').click();
+  await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
+  await expect(page.locator('nav[aria-label="Main"] a[href="/insidethestone"]')).toHaveText("Rock atlas");
+});

@@ -45,6 +45,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Class utilities assume the v4 spacing scale (e.g. `h-4.5`, `h-13`, `top-18`) — do not "fix" them to v3-only classes.
 - `app/plugins/client-js.client.ts` adds `.js` to `<html>` so the `.reveal` scroll animation only runs with JS; content stays visible for crawlers/no-JS.
 
+### Rock atlas (`/insidethestone`)
+
+- `public/insidethestone/index.html` is a self-contained page (own CSS, script and ES/EN/PT texts), served as is.
+  Link to it with a plain `<a>`, not `NuxtLink`. It shares the site language through the `mus-lang` cookie.
+
 ### Nuxt Content pages (secondary)
 
 - Nuxt Content v3 is still enabled: `content.config.ts` defines one `content` page collection from everything under `content/`, compiled to `.data/content/contents.sqlite` (gitignored, rebuilt on dev/build).
