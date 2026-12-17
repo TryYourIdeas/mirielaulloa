@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  title: Articles API
+  version: 1.0.0
+  description: >
+    Public article reading and the admin endpoints behind /admin. Admin routes need the
+    `iam_session_admin` cookie of an address listed in ADMIN_EMAIL. Errors carry a Spanish
+    sentence in `data.message`.
+security:
+  - adminSession: []
+paths:
+  /api/articles:
+    get:
+      summary: Published articles, newest first
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/lang' }
+        - { name: category, in: query, schema: { $ref: '#/components/schemas/Category' } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { articles: { type: array, items: { $ref: '#/components/schemas/PublicSummary' } } } } } } }
+  /api/articles/{slug}:
+    get:
+      summary: One published article
+      security: []
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/lang' }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PublicArticle' } } } }
+        '404': { description: Unknown or draft }
+  /api/admin/session:
+    get:
+      summary: Who is signed in
+      security: []
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: object, properties: { authenticated: { type: boolean }, email: { type: [string, 'null'] } } } } } }
+  /api/admin/articles:
+    get:
+      summary: All articles, last updated first
+      responses:
+        '200': { description: 'OK - { articles: AdminSummary[] }' }
+        '401': { description: Unauthorized }
+    post:
+      summary: Create an article
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ArticleInput' } } } }
+      responses:
+        '200': { description: 'OK - { article: { id } }' }
+        '400': { description: Invalid input }
+        '401': { description: Unauthorized }
+        '409': { description: Slug already used }
+  /api/admin/articles/upload-image:
+    post:
+      summary: Upload an image to S3
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, properties: { file: { type: string, format: binary } } } } } }
+      responses:
+        '200': { description: 'OK - { url }' }
+        '413': { description: Over 5 MB }
+        '422': { description: Missing file or not JPEG, PNG, WebP or GIF }
+        '500': { description: S3 not configured }
+  /api/admin/articles/{id}:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    get:
+      summary: One article with its HTML body
+      responses:
+        '200': { description: 'ArticleInput plus id and updatedAt' }
+        '404': { description: Not found }
+    patch:
+      summary: Replace an article's fields
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ArticleInput' } } } }
+      responses:
+        '200': { description: 'OK - { article: { id, updatedAt } }' }
+        '400': { description: Invalid input }
+        '404': { description: Not found }
+        '409': { description: Slug already used }
+    delete:
+      summary: Delete an article, its translations and tasks
+      responses:
+        '200': { description: OK }
+        '404': { description: Not found }
+  /api/admin/articles/{id}/translations:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    get:
+      summary: The article's translations
+      responses:
+        '200': { description: 'OK - { translations: Translation[] }' }
+  /api/admin/articles/{id}/translations/{locale}:
+    parameters: [{ $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/locale' }]
+    put:
+      summary: Create or replace a translation
+      responses:
+        '200': { description: 'OK - { translation: Translation }' }
+        '400': { description: Invalid input or locale }
+        '404': { description: Article not found }
+        '409': { description: An AI draft is being generated }
+    delete:
+      summary: Delete a translation
+      responses:
+        '200': { description: OK }
+        '404': { description: Not found }
+  /api/admin/articles/{id}/translations/{locale}/suggest:
+    parameters: [{ $ref: '#/components/parameters/id' }, { $ref: '#/components/parameters/locale' }]
+    post:
+      summary: Queue an AI translation draft from the Spanish text
+      parameters: [{ name: replace, in: query, schema: { type: boolean } }]
+      responses:
+        '200': { description: 'OK - { taskId }' }
+        '404': { description: Article not found }
+        '409': { description: A draft is already queued, running or waiting for review (data.status) }
+  /api/admin/tasks:
+    get:
+      summary: Background tasks not yet processed
+      parameters: [{ name: refId, in: query, schema: { type: string } }]
+      responses:
+        '200': { description: 'OK - { tasks: Task[] }' }
+  /api/admin/tasks/events:
+    get:
+      summary: Server-sent `task.updated` events
+      responses:
+        '200': { description: text/event-stream }
+  /api/admin/tasks/{id}:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    delete:
+      summary: Dismiss a finished or failed task
+      responses:
+        '200': { description: OK }
+        '409': { description: Task is not finished }
+  /api/admin/tasks/{id}/retry:
+    parameters: [{ $ref: '#/components/parameters/id' }]
+    post:
+      summary: Run a failed task again
+      responses:
+        '200': { description: OK }
+        '409': { description: Task cannot be retried }
+components:
+  securitySchemes:
+    adminSession: { type: apiKey, in: cookie, name: iam_session_admin }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    locale: { name: locale, in: path, required: true, schema: { type: string, enum: [en, pt] } }
+    lang: { name: lang, in: query, schema: { type: string, enum: [es, en, pt], default: es } }
+  schemas:
+    Category: { type: string, enum: [geology, exploration, gis, ai, news] }
+    Status: { type: string, enum: [draft, published] }
+    ArticleInput:
+      type: object
+      required: [title, slug, bodyHtml]
+      properties:
+        title: { type: string }
+        slug: { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' }
+        description: { type: [string, 'null'] }
+        image: { type: [string, 'null'] }
+        author: { type: [string, 'null'] }
+        category: { $ref: '#/components/schemas/Category' }
+        status: { $ref: '#/components/schemas/Status' }
+        bodyHtml: { type: string }
+    PublicSummary:
+      type: object
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        description: { type: [string, 'null'] }
+        image: { type: [string, 'null'] }
+        category: { $ref: '#/components/schemas/Category' }
+        publishedAt: { type: string, format: date-time }
+    PublicArticle:
+      allOf:
+        - { $ref: '#/components/schemas/PublicSummary' }
+        - { type: object, properties: { bodyHtml: { type: string, description: 'Rendered from Markdown with raw HTML disabled' }, author: { type: [string, 'null'] } } }
+    Translation:
+      type: object
+      properties:
+        locale: { type: string, enum: [en, pt] }
+        title: { type: string }
+        description: { type: [string, 'null'] }
+        bodyHtml: { type: string }
+        status: { $ref: '#/components/schemas/Status' }
+        updatedAt: { type: string, format: date-time }

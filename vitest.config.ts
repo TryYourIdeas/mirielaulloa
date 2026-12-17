@@ -25,6 +25,17 @@ export default defineConfig({
           },
         },
       }),
+      {
+        test: {
+          name: 'api',
+          include: ['test/api/*.test.ts'],
+          environment: 'node',
+          testTimeout: 120000,
+          hookTimeout: 240000,
+          // Every file boots a real server against the same test database.
+          fileParallelism: false,
+        },
+      },
     ],
     coverage: {
       enabled: true,

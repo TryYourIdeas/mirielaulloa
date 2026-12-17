@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { cn } from "~/lib/cn";
 import { useI18n } from "../composables/useI18n";
 
 const { t } = useI18n();
+const route = useRoute();
+/* Section anchors only exist on the home page; from other pages they lead back to it. */
+const base = computed(() => (route.path === "/" ? "" : "/"));
 
 /* Nav entries: label key in t.nav + section anchor. Original linked "#ia",
    but the AI section id is "ai", so the anchor points there. */
@@ -54,7 +57,7 @@ function closeMenu() {
   >
     <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
       <!-- Logo -->
-      <a href="#top" class="group flex items-center gap-3" @click="closeMenu">
+      <a :href="base || '#top'" class="group flex items-center gap-3" @click="closeMenu">
         <span
           class="grid h-10 w-10 place-items-center rounded-full border border-clay-500/40 bg-clay-500/10 font-display text-lg font-semibold text-clay-600 transition-colors group-hover:bg-clay-500 group-hover:text-sand-50"
         >
@@ -75,13 +78,19 @@ function closeMenu() {
         <a
           v-for="item in NAV"
           :key="item.href"
-          :href="item.href"
+          :href="`${base}${item.href}`"
           class="text-[13px] font-bold tracking-wide text-ink-700 transition-colors hover:text-clay-600"
         >
           {{ t.nav[item.labelKey] }}
         </a>
+        <NuxtLink
+          to="/articles"
+          class="text-[13px] font-bold tracking-wide text-ink-700 transition-colors hover:text-clay-600"
+        >
+          {{ t.nav.articles }}
+        </NuxtLink>
         <a
-          href="#contact"
+          :href="`${base}#contact`"
           class="rounded-full bg-ink-800 px-5 py-2.5 text-[13px] font-bold text-sand-50 shadow-sm transition-all duration-300 hover:bg-clay-600 hover:shadow-lg hover:shadow-clay-500/25"
         >
           {{ t.nav.hire }}
@@ -145,7 +154,7 @@ function closeMenu() {
         <a
           v-for="(item, i) in NAV"
           :key="item.href"
-          :href="item.href"
+          :href="`${base}${item.href}`"
           :style="{ transitionDelay: open ? `${80 + i * 60}ms` : '0ms' }"
           :class="
             cn(
@@ -160,8 +169,15 @@ function closeMenu() {
           </span>
           {{ t.nav[item.labelKey] }}
         </a>
+        <NuxtLink
+          to="/articles"
+          class="border-b border-sand-200 py-5 font-display text-3xl font-medium text-ink-900 hover:text-clay-600"
+          @click="closeMenu"
+        >
+          {{ t.nav.articles }}
+        </NuxtLink>
         <a
-          href="#contact"
+          :href="`${base}#contact`"
           class="mt-6 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-clay-600 px-7 py-4 text-sm font-bold text-sand-50"
           @click="closeMenu"
         >

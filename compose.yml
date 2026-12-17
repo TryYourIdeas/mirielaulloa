@@ -1,0 +1,20 @@
+# Local development database only.
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5435:5432"
+    environment:
+      POSTGRES_DB: mirielaulloa
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U postgres -d mirielaulloa
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  dbdata:

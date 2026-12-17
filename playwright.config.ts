@@ -1,6 +1,17 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, devices } from '@playwright/test'
 import type { ConfigOptions } from '@nuxt/test-utils/playwright'
+import { TEST_DATABASE_URL } from './test/database'
+
+// Read by the app the tests start: a throwaway database, the test login and a fake AI server.
+Object.assign(process.env, {
+  DATABASE_URL: TEST_DATABASE_URL,
+  ADMIN_EMAIL: 'admin@example.com',
+  ALLOW_ADMIN_TEST_LOGIN: 'true',
+  ANTHROPIC_API_KEY: 'test-key',
+  ANTHROPIC_BASE_URL: 'http://127.0.0.1:4599',
+  TASKS_POLL_INTERVAL_MS: '500',
+})
 
 export default defineConfig<ConfigOptions>({
   testDir: './tests',

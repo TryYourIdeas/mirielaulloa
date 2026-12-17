@@ -7,7 +7,23 @@ export type Lang = "es" | "en" | "pt";
 
 const es = {
   htmlLang: "es",
+  articles: {
+    title: "Artículos",
+    intro: "Notas sobre geología, exploración, cartografía e inteligencia artificial.",
+    all: "Todos",
+    empty: "Todavía no hay artículos publicados.",
+    error: "No se pudieron cargar los artículos. Inténtalo de nuevo en unos minutos.",
+    back: "Volver a los artículos",
+    categories: {
+      geology: "Geología",
+      exploration: "Exploración mineral",
+      gis: "SIG y cartografía",
+      ai: "Inteligencia artificial",
+      news: "Noticias",
+    },
+  },
   nav: {
+    articles: "Artículos",
     areas: "Especialidades",
     ia: "IA & ML",
     maps: "Mapas",
@@ -290,7 +306,23 @@ export type SiteCopy = typeof es;
 
 const en: SiteCopy = {
   htmlLang: "en",
+  articles: {
+    title: "Articles",
+    intro: "Notes on geology, exploration, mapping and artificial intelligence.",
+    all: "All",
+    empty: "There are no published articles yet.",
+    error: "The articles could not be loaded. Please try again in a few minutes.",
+    back: "Back to articles",
+    categories: {
+      geology: "Geology",
+      exploration: "Mineral exploration",
+      gis: "GIS and mapping",
+      ai: "Artificial intelligence",
+      news: "News",
+    },
+  },
   nav: {
+    articles: "Articles",
     areas: "Expertise",
     ia: "AI & ML",
     maps: "Maps",
@@ -571,7 +603,23 @@ const en: SiteCopy = {
 
 const pt: SiteCopy = {
   htmlLang: "pt",
+  articles: {
+    title: "Artigos",
+    intro: "Notas sobre geologia, exploração, cartografia e inteligência artificial.",
+    all: "Todos",
+    empty: "Ainda não há artigos publicados.",
+    error: "Não foi possível carregar os artigos. Tente novamente em alguns minutos.",
+    back: "Voltar aos artigos",
+    categories: {
+      geology: "Geologia",
+      exploration: "Exploração mineral",
+      gis: "SIG e cartografia",
+      ai: "Inteligência artificial",
+      news: "Notícias",
+    },
+  },
   nav: {
+    articles: "Artigos",
     areas: "Especialidades",
     ia: "IA & ML",
     maps: "Mapas",
