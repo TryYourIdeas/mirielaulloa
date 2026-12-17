@@ -43,6 +43,12 @@ describe('translateArticle', () => {
     expect(stream.mock.calls[0]![0].system).toContain('into Brazilian Portuguese')
   })
 
+  it('sends requests to ANTHROPIC_BASE_URL when it is set', async () => {
+    vi.stubEnv('ANTHROPIC_BASE_URL', 'https://gateway.example.com')
+    await translateArticle(article, 'en')
+    expect(ctor).toHaveBeenCalledWith({ apiKey: 'test-key', baseURL: 'https://gateway.example.com' })
+  })
+
   it('says so when no API key is configured', async () => {
     vi.stubEnv('ANTHROPIC_API_KEY', '')
     await expect(translateArticle(article, 'en')).rejects.toThrow('La traducción con IA no está configurada')

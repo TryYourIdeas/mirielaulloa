@@ -31,9 +31,11 @@ fetch('/api/admin/auth/iam/test-login', { method: 'POST', headers: { 'content-ty
    allowed to `s3:PutObject` in it. Set the `AWS_*` variables; `AWS_S3_BASE_URL` is the public address.
 3. **iam:** register the site as an app with `authenticated_url` = `https://mirielaulloa.com/admin/authenticated`.
    Set `NUXT_IAM_URL`, `NUXT_IAM_APP_ID`, `NUXT_IAM_APP_SECRET` and `ADMIN_EMAIL` (comma-separated).
-4. **AI drafts:** set `ANTHROPIC_API_KEY`.
+4. **AI drafts:** set `ANTHROPIC_API_KEY`, and `ANTHROPIC_BASE_URL` if requests go through a proxy or gateway
+   (leave it empty for Anthropic's own API).
 5. The variables must be in the server process environment (for example the pm2 configuration): the built
-   app does not read a `.env` file.
+   app does not read a `.env` file by itself (`npm run dev` and `npm run preview` do). To load one, start it
+   with `node --env-file=.env .output/server/index.mjs`.
 6. If a proxy sits in front, allow request bodies of at least 6 MB (nginx `client_max_body_size`) and do not
    buffer `/api/admin/tasks/events`.
 
