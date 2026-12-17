@@ -1,0 +1,1 @@
+import{J as e,L as t,m as n,x as r}from"./BnkT_Zu7.js";import{u as i}from"./B11MnfqY.js";import{t as a}from"./CNs_Ozdc.js";var o=r({__name:`index`,async setup(r){let o,s;return a({middleware:`admin-auth`}),[o,s]=e(()=>i(`/admin/articles`,{replace:!0})),await o,s(),(e,r)=>(t(),n(`div`))}});export{o as default};

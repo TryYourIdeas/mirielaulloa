@@ -1,0 +1,1 @@
+import{g as e}from"./C1yg5JcR.js";import{c as t,u as n}from"./B11MnfqY.js";import{t as r}from"./Dt8BhAY0.js";var i=t(async t=>{let i,a,{isAdminAuthenticated:o,refresh:s}=r();if([i,a]=e(()=>s()),await i,a(),!o.value)return n({path:`/admin/login`,query:{redirect:t.fullPath}})},1);export{i as default};

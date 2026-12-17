@@ -1,4 +1,8 @@
 =================================
+Release version 0.1.0
+------------------------------
+0f2d391 config: remove old build 99ea266 config: ignore database configuration file 392eb30 Merge pull request #1 from TryYourIdeas/feat/admin-articles 4a1ea7b docs: explain how ANTHROPIC_BASE_URL and .env are read, and test the override f828b4d bugfix: stop lost work and hangs found in review 3280937 docs: document the articles admin, with end-to-end tests and a secrets check 95f5526 feat: add AI translation drafts cdaaea5 feat: add English and Portuguese translations 9e537ce feat: add public article pages 418aa7f feat: add admin article screens 42f642f bugfix: keep bullet lists and code blocks from the editor ee76743 feat: add admin article API and S3 image upload 3cbb5c0 feat: add article rules 73571ef feat: add admin login through tryyourideas ID 329d122 feat: add articles database schema and migrations 31f4459 docs: add category filter to the plan a23f03f docs: implementation plan for the articles admin section bc157eb docs: design for the articles admin section 94bea81 Release version: 0.0.2
+=================================
 Release version 0.0.2
 ------------------------------
 

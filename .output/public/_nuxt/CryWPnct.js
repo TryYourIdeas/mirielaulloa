@@ -1,0 +1,1 @@
+var e=[`geology`,`exploration`,`gis`,`ai`,`news`];function t(e){return e.normalize(`NFD`).replace(/\p{Diacritic}/gu,``).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/^-|-$/g,``)}function n(e){return/<img\b/i.test(e)||e.replace(/<[^>]*>|&nbsp;/g,``).trim().length>0}export{n,t as r,e as t};
